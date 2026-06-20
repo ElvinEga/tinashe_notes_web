@@ -4,6 +4,8 @@ import { ExternalLink } from "lucide-react"
 
 import { MarkdownRenderer } from "@/components/markdown-renderer"
 import { archivePagesEnabled, getClippingBySlug, getClippings } from "@/lib/content"
+import { getLineage } from "@/lib/lineage"
+import { SourceLineage } from "@/components/source-lineage"
 
 export function generateStaticParams() {
   return getClippings().map((clip) => ({ slug: clip.slug.replace(/^\/clippings\//, "").split("/") }))
@@ -18,8 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ClippingDetailPage({ params }: { params: Promise<{ slug: string[] }> }) {
   if (!archivePagesEnabled()) notFound()
   const { slug } = await params
-  const clip = getClippingBySlug(`/clippings/${slug.join("/")}`)
+  const fullSlug = `/clippings/${slug.join("/")}`
+  const clip = getClippingBySlug(fullSlug)
   if (!clip) notFound()
+
+  const lineage = getLineage(fullSlug)
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-fluid-md sm:px-8 lg:px-12">
@@ -48,6 +53,8 @@ export default async function ClippingDetailPage({ params }: { params: Promise<{
       <article className="mt-10">
         <MarkdownRenderer content={clip.rawContent} />
       </article>
+
+      <SourceLineage lineage={lineage} />
     </main>
   )
 }
