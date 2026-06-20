@@ -5,10 +5,12 @@ const navLinks = [
   { href: "/entities", label: "Entities" },
   { href: "/sources", label: "Sources" },
   { href: "/synthesis", label: "Synthesis" },
+  { href: "/raw", label: "Raw" },
+  { href: "/clippings", label: "Clippings" },
+  { href: "/assets", label: "Assets" },
   { href: "/search", label: "Search" },
 ]
 
-const metadata = ["Vol. I", "Obsidian Vault", "Public Wiki", "Markdown Archive", "Static-first"]
 
 export function EditorialMasthead() {
   return (
@@ -29,7 +31,7 @@ export function EditorialMasthead() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary navigation">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className="nav-link">
                 {link.label}
@@ -38,23 +40,6 @@ export function EditorialMasthead() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4 overflow-x-auto border-t border-rule py-2.5 md:justify-between md:overflow-visible">
-          <p className="label-mono shrink-0 text-[0.68rem] text-ink-quiet">Public edition</p>
-          <nav className="flex shrink-0 items-center gap-5 md:hidden" aria-label="Mobile navigation">
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="nav-link text-[0.72rem]">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="hidden items-center gap-4 md:flex">
-            {metadata.map((item) => (
-              <span key={item} className="label-mono text-[0.68rem] text-ink-faint">
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </header>
   )

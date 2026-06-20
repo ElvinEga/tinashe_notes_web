@@ -26,12 +26,12 @@ function copyAssetToPublic(target: string): string | undefined {
   const assetName = path.basename(target);
   const assetPath = path.join(getVaultPath(), "raw", "assets", assetName);
   if (!fs.existsSync(assetPath)) return undefined;
-  const publicDir = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "obsidian-assets");
+  const publicDir = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "vault-assets");
   fs.mkdirSync(publicDir, { recursive: true });
   const safeName = `${slugify(path.basename(assetName, path.extname(assetName)))}${path.extname(assetName).toLowerCase()}`;
   const destination = path.join(publicDir, safeName);
   if (!fs.existsSync(destination)) fs.copyFileSync(assetPath, destination);
-  return `/obsidian-assets/${safeName}`;
+  return `/vault-assets/${safeName}`;
 }
 function renderCallouts(markdown: string): string {
   const lines = markdown.split("\n");

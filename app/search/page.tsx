@@ -11,8 +11,8 @@ export default function SearchPage() {
       <div className="mb-8 max-w-2xl">
         <h1 className="text-4xl font-semibold tracking-tight">Search</h1>
         <p className="mt-3 text-muted-foreground">
-          Search titles, descriptions, tags, aliases, and note text from the
-          published wiki.
+          Search wiki notes, raw source files, clippings, and asset metadata from the
+          vault.
         </p>
       </div>
       <Suspense fallback={<SearchFallback />}>

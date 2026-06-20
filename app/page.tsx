@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { getNoteBySlug, getNotesByType, getRecentNotes, type Note } from "@/lib/content"
+import { getClippings, getNoteBySlug, getNotesByType, getRawSources, getRecentNotes, type Note } from "@/lib/content"
+import { getVaultAssets } from "@/lib/assets"
 
 export const metadata: Metadata = {
   title: "Tinashe Notes",
@@ -67,35 +68,57 @@ const collections = [
     title: "Concepts",
     href: "/concepts",
     description: "Core ideas, frameworks, theories, and recurring mental models.",
-    type: "concept" as const,
+    countKey: "concept" as const,
   },
   {
     numeral: "II",
     title: "Entities",
     href: "/entities",
     description: "People, tools, projects, organizations, and named references in the vault.",
-    type: "entity" as const,
+    countKey: "entity" as const,
   },
   {
     numeral: "III",
     title: "Sources",
     href: "/sources",
-    description: "Summaries and notes from articles, videos, books, and research material.",
-    type: "source" as const,
+    description: "Polished source summaries generated from raw material and clippings.",
+    countKey: "source" as const,
   },
   {
     numeral: "IV",
     title: "Synthesis",
     href: "/synthesis",
     description: "Longer connections, comparisons, arguments, and original frameworks.",
-    type: "synthesis" as const,
+    countKey: "synthesis" as const,
+  },
+  {
+    numeral: "V",
+    title: "Raw Archive",
+    href: "/raw",
+    description: "Original source files, exports, transcripts, and unprocessed material.",
+    countKey: "raw" as const,
+  },
+  {
+    numeral: "VI",
+    title: "Clippings",
+    href: "/clippings",
+    description: "Web articles, YouTube transcripts, and saved research captured from the browser.",
+    countKey: "clipping" as const,
+  },
+  {
+    numeral: "VII",
+    title: "Assets",
+    href: "/assets",
+    description: "Images, attachments, diagrams, PDFs, and media files saved with the vault.",
+    countKey: "asset" as const,
   },
 ]
 
 const metaStrip = [
   ["Source", "tinashe_notes"],
-  ["Format", "Markdown"],
-  ["Structure", "Concepts / Entities / Sources / Synthesis"],
+  ["Wiki", "Concepts / Entities / Sources / Synthesis"],
+  ["Archive", "Raw / Clippings / Assets"],
+  ["Format", "Markdown + Attachments"],
   ["Status", "Static-first"],
 ]
 
@@ -105,6 +128,11 @@ export default function HomePage() {
     entity: getNotesByType("entity").length,
     source: getNotesByType("source").length,
     synthesis: getNotesByType("synthesis").length,
+  }
+  const archiveCounts = {
+    raw: getRawSources().length,
+    clipping: getClippings().length,
+    asset: getVaultAssets().length,
   }
 
   const selectedEntries = selectedFallbacks.map((entry) => toEntry(getNoteBySlug(entry.slug), entry))
@@ -117,7 +145,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-page text-ink">
       <section className="border-b border-rule">
         <div className="mx-auto grid max-w-7xl px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:px-12 xl:grid-cols-[minmax(0,1fr)_28rem]">
-          <div className="py-fluid-lg lg:border-r lg:border-rule lg:pr-14">
+          <div className="py-16 lg:border-r lg:border-rule lg:pr-14">
             <p className="label-meta mb-7 text-rust">Currently Compiling</p>
             <h1 className="max-w-[12ch] font-display text-display leading-[0.96] tracking-[-0.025em] text-ink text-balance">
               A living archive of thought, <em className="font-normal text-rust">sources,</em> and synthesis.
@@ -168,7 +196,7 @@ export default function HomePage() {
 
       <section className="border-b border-rule" aria-label="Vault metadata">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <dl className="grid gap-px border-x border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-px border-x border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
             {metaStrip.map(([label, value]) => (
               <div key={label} className="bg-page px-4 py-4 sm:px-5">
                 <dt className="label-meta text-[0.64rem] text-ink-faint">{label}</dt>
@@ -195,7 +223,7 @@ export default function HomePage() {
                   </span>
                 </span>
                 <span className="label-mono text-[0.72rem] text-ink-faint md:text-right">
-                  {counts[collection.type]} notes
+                  {countFor(collection.countKey, counts, archiveCounts)} items
                 </span>
               </Link>
             ))}
@@ -265,12 +293,21 @@ export default function HomePage() {
             </nav>
           </div>
           <p className="label-mono mt-10 border-t border-rule pt-5 text-[0.68rem] text-ink-faint">
-            Vol. I / Obsidian Vault / Public Wiki / Markdown Archive / Static-first
+            Vol. I / Obsidian Vault / Public Wiki / Markdown Archive / Raw Archive / Static-first
           </p>
         </div>
       </footer>
     </div>
   )
+}
+
+function countFor(
+  key: NoteType | "raw" | "clipping" | "asset",
+  counts: Record<NoteType, number>,
+  archiveCounts: Record<"raw" | "clipping" | "asset", number>
+) {
+  if (key === "raw" || key === "clipping" || key === "asset") return archiveCounts[key]
+  return counts[key]
 }
 
 function toEntry(note?: Note, fallback?: EditorialEntry): EditorialEntry {
