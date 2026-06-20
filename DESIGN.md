@@ -159,7 +159,7 @@ The system is flat by default and conveys depth through tonal layering, borders,
 - **State:** Tags identify content, they are not heavy filters yet. Keep them small and quiet.
 
 ### Cards / Containers
-- **Corner Style:** Rounded but restrained, 12–16px for normal cards. The supplied homepage uses `rounded-3xl`; future components should prefer 16px unless a surface is a major hero panel.
+- **Corner Style:** Rounded but restrained, 12–16px for normal cards. Homepage and shared components should prefer 16px unless a surface is a major hero panel.
 - **Background:** Soft Card or muted translucent neutral.
 - **Shadow Strategy:** No default shadow. Border plus tonal fill is the depth system.
 - **Border:** Fine Border on cards, inputs, sidebars, and tables.
