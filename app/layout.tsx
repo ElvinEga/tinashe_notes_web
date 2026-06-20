@@ -1,11 +1,17 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google"
 
-import { SiteHeader } from "@/components/site-header"
+import { EditorialMasthead } from "@/components/editorial-masthead"
 import "./globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  weight: ["300", "400", "600", "700"],
+  style: ["normal", "italic"],
+})
 
 export const metadata: Metadata = {
   title: { default: "Tinashe Notes", template: "%s | Tinashe Notes" },
@@ -16,13 +22,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} h-full antialiased`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-full bg-background text-foreground">
-        <div className="flex min-h-screen flex-col">
-          <SiteHeader />
+      <body className="min-h-full bg-page text-ink">
+        <div className="relative flex min-h-screen flex-col">
+          <EditorialMasthead />
           <main className="flex-1">{children}</main>
         </div>
       </body>
