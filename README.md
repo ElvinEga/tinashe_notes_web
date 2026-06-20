@@ -1,15 +1,16 @@
 # Tinashe Notes Web
 
-A static-first Next.js site that publishes the public `wiki/` layer of the `tinashe_notes` Obsidian vault as a polished knowledge base.
+A static-first Next.js site that publishes the public `wiki/` layer of the `tinashe_notes` Obsidian vault as a polished, premium knowledge base.
 
 ## Stack
 
-- Bun for package management and scripts
-- Next.js App Router with TypeScript
-- Tailwind CSS and shadcn/ui components
-- Markdown files as the content source
-- `gray-matter`, unified/remark/rehype, Shiki, and MiniSearch
-- No database, no authentication, no CMS, no AI/RAG in v1
+- **Runtime & Tooling**: Bun for package management, running scripts, and development
+- **Framework**: Next.js App Router with TypeScript
+- **Styling**: Tailwind CSS with vanilla CSS control
+- **UI Primitives**: shadcn/ui components (using Tailwind CSS v4 & base-ui)
+- **Markdown Pipeline**: unified, remark-parse, remark-gfm, remark-rehype, rehype-slug, rehype-autolink-headings, rehype-pretty-code, and Shiki
+- **Search**: MiniSearch client-side search indexing
+- **No Database / Authentication / AI**: Static-first publishing directly from read-only filesystem
 
 ## Install
 
@@ -23,86 +24,89 @@ bun install
 bun dev
 ```
 
-Then open the local URL printed by Next.js.
+## Point to the Vault
 
-## Point to the vault
-
-Create `.env.local` from the example:
+Create `.env.local` from the template:
 
 ```bash
 cp .env.local.example .env.local
 ```
 
-Set the vault path if needed:
+Set the vault path (default is `../tinashe_notes`):
 
 ```env
 OBSIDIAN_VAULT_PATH=../tinashe_notes
+ENABLE_ARCHIVE_PAGES=true
 ```
 
-If the variable is missing, the app defaults to `../tinashe_notes`.
+## Asset Sync Script
 
-## Publishing rules
+Attachments, diagrams, and assets are stored in `raw/assets/` in the vault. Run the sync script to safe-copy assets to the Next.js `public/vault-assets/` folder prior to building:
+
+```bash
+bun sync:assets
+```
+
+*Note: The script runs automatically during the production build step.*
+
+## Publishing Rules
 
 Published by default:
-
 - `wiki/concepts/`
 - `wiki/entities/`
 - `wiki/sources/`
 - `wiki/synthesis/`
-- `wiki/meta/` when present and useful
+- `wiki/meta/` (when useful and safe)
 
-Never published directly in v1:
-
+Never published directly (gated behind `ENABLE_ARCHIVE_PAGES=true` in development/staging, excluded from production):
 - `notes/`
 - `raw/`
 - `Clippings/`
 - `log.md`
 
-Any wiki markdown file with `publish: false` in frontmatter is excluded. Wiki files without a `publish` field are published by default.
+Any markdown file with `publish: false` in frontmatter is excluded. Wiki files without a `publish` field are published by default.
 
-## Obsidian support
+## Supported Obsidian Syntax
 
-The renderer supports normal Markdown plus common Obsidian syntax:
+- **Wikilinks**: `[[Page Name]]`, `[[Page Name|Display Text]]`, and `[[Page Name#Heading]]`
+- **Image Embeds**: `![[image.png]]` from `raw/assets/`, resolved dynamically and copied safely
+- **Note Embeds**: `![[Some Note]]` rendered as small preview cards
+- **Callouts**: Common callouts like `[!info]`, `[!note]`, `[!tip]`, `[!warning]`, `[!danger]`, `[!quote]` styled elegantly
 
-- `[[Page]]`, `[[Page|Display]]`, and `[[Page#Heading]]` wikilinks
-- `![[image.png]]` image embeds from `raw/assets/`, copied into `public/obsidian-assets/` when found
-- `![[Some Note]]` note embeds rendered as preview links
-- Callouts such as `> [!info] Title`, `> [!warning]`, and `> [!quote]`
+Unresolved wikilinks and missing images render as distinct, safe placeholders instead of crashing the build.
 
-Unresolved wikilinks and missing images render as visible placeholders instead of crashing the build.
+## Core Features
 
-## Wikilink resolution
+### 1. Global Command Search (Cmd+K)
+Search notes, clippings, raw sources, and assets from anywhere on the site. Pressing `Cmd+K` (or `Ctrl+K` on Windows/Linux) triggers an overlay modal dialog with fuzzy matching and category tags.
 
-The app builds a slug map from each published note's file name, frontmatter `title`, and frontmatter `aliases`. Resolved links point to the generated `/wiki/...` route. Broken links are styled as unresolved.
+### 2. Interactive Asset Gallery
+Allows searching and filtering of attachments by kind (`Images`, `PDFs`, `Audio`, `Video`, `Other Files`). Displays sizes and paths, and lists where assets are referenced.
 
-## Search
+### 3. Source Lineage
+Tracks relationships and citations bidirectionally. Notes, clippings, raw files, and assets display a trace showing which upstream sources they are **Derived from** and which downstream notes they are **Used in**.
 
-`/search` uses a client-side MiniSearch index generated from published note titles, descriptions, tags, aliases, and plain text note content. The global command search uses the same safe published-note index.
+### 4. Interactive Knowledge Graph
+A fully interactive SVG force-directed knowledge network representing wiki notes and links. Color-coded by note type (Concept, Entity, Source, Synthesis). Supports filtering, clicking nodes to highlight connections, and navigation.
 
-## Backlinks
+### 5. Maintenance & Diagnostics Dashboard
+Access `/maintenance` from the footer to run vault integrity checks:
+- **Broken Wikilinks**: Finds wiki links that point to missing pages.
+- **Orphan Notes**: Flag notes that have no inbound links.
+- **Missing Metadata**: Lists notes missing `title`, `description`, or `tags` in frontmatter.
+- **Duplicate Titles**: Identifies notes sharing identical names.
+- **Unprocessed Clippings**: Lists clippings lacking tags.
+- **Unreferenced Assets**: Lists attachments that are never linked/embedded in markdown.
+- **Large Files**: Highlights files exceeding safe size thresholds.
 
-Backlinks are built by parsing wikilinks across all published notes, resolving them through the slug map, and grouping inbound links per note. Note pages show a “Linked from” section when backlinks exist.
+### 6. Wiki Chronicle Timeline
+Access `/timeline` from the footer to see a chronological journal of vault changes. Parses `log.md` and links modified pages directly to their wiki URLs.
 
-## Add shadcn components
+## Checks Before Shippping
 
-```bash
-bunx shadcn@latest add component-name
-```
-
-This project uses the shadcn v4/base preset with Tailwind CSS v4.
-
-## Checks
+Ensure typescript compiles and lint rules pass before building:
 
 ```bash
 bun lint
 bun build
 ```
-
-Both should pass before shipping changes.
-
-## Known limitations
-
-- Only public wiki folders are supported in v1.
-- Note embeds link to notes instead of inlining full content.
-- Search is client-side and intended for moderate vault sizes.
-- Graph view and AI/RAG search are intentionally deferred.
