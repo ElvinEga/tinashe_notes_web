@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-20T00:00:00.000Z",
+  "title": "Design System: Tinashe Notes Web",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Library Moss",
+        "canonical": "oklch(.4 .106 150)",
+        "tonalRamp": ["oklch(.95 .012 150)", "oklch(.88 .03 150)", "oklch(.78 .055 150)", "oklch(.68 .08 150)", "oklch(.58 .096 150)", "oklch(.4 .106 150)", "oklch(.3 .085 150)", "oklch(.2 .055 150)"]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Lichen Accent",
+        "canonical": "oklch(.82 .13 92)",
+        "tonalRamp": ["oklch(.96 .025 92)", "oklch(.92 .055 92)", "oklch(.88 .085 92)", "oklch(.82 .13 92)", "oklch(.72 .12 92)", "oklch(.6 .1 92)", "oklch(.44 .075 92)", "oklch(.28 .045 92)"]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Pure Page",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": ["oklch(1 0 0)", "oklch(.992 .003 150)", "oklch(.965 .008 150)", "oklch(.955 .006 150)", "oklch(.9 .01 150)", "oklch(.43 .024 155)", "oklch(.185 .018 155)", "oklch(.12 .008 150)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and collection page titles only." },
+      "body": { "displayName": "Reading Body", "purpose": "Long-form note prose and descriptions." },
+      "mono": { "displayName": "Code Mono", "purpose": "Code blocks, inline code, and technical snippets." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "state-transition", "value": "transition-colors 150ms ease-out", "purpose": "Default hover and focus state changes." },
+      { "name": "card-hover-lift", "value": "transform 150ms ease-out", "purpose": "Small clickable-card lift where already used on the homepage." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary call to action using the moss accent sparingly.",
+      "html": "<button class=\"ds-btn-primary\">Explore notes</button>",
+      "css": ".ds-btn-primary { background: oklch(.4 .106 150); color: oklch(.99 0 0); height: 36px; padding: 0 16px; border: 0; border-radius: 9999px; font: 500 14px/1 Geist, system-ui, sans-serif; transition: background 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary:hover { background: oklch(.36 .106 150); } .ds-btn-primary:focus-visible { outline: 3px solid color-mix(in oklch, oklch(.55 .08 150), transparent 50%); outline-offset: 2px; }"
+    },
+    {
+      "name": "Knowledge Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A quiet bordered surface for collections, notes, and source previews.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-card-kicker\">Concept</p><h3>Frequency</h3><p>A connected note preview with restrained hierarchy.</p></article>",
+      "css": ".ds-card { background: oklch(.992 .003 150); color: oklch(.185 .018 155); border: 1px solid oklch(.9 .01 150); border-radius: 16px; padding: 24px; font-family: Geist, system-ui, sans-serif; transition: background 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out; } .ds-card:hover { background: oklch(.965 .008 150); border-color: color-mix(in oklch, oklch(.4 .106 150), oklch(.9 .01 150) 55%); transform: translateY(-2px); } .ds-card-kicker { margin: 0 0 8px; color: oklch(.43 .024 155); font-size: 12px; font-weight: 500; } .ds-card h3 { margin: 0; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; } .ds-card p { margin: 10px 0 0; color: oklch(.43 .024 155); line-height: 1.6; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Readable search field for notes, sources, and concepts.",
+      "html": "<label class=\"ds-search\"><span>Search</span><input placeholder=\"Search frequency, design, wealth...\" /></label>",
+      "css": ".ds-search { display: grid; gap: 8px; font-family: Geist, system-ui, sans-serif; color: oklch(.185 .018 155); } .ds-search span { font-size: 13px; font-weight: 500; } .ds-search input { height: 48px; border: 1px solid oklch(.9 .01 150); border-radius: 16px; background: oklch(1 0 0); color: oklch(.185 .018 155); padding: 0 16px; font: 400 16px/1 Geist, system-ui, sans-serif; } .ds-search input::placeholder { color: oklch(.43 .024 155); } .ds-search input:focus-visible { outline: 3px solid color-mix(in oklch, oklch(.55 .08 150), transparent 50%); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Small metadata badge for note type and tags.",
+      "html": "<span class=\"ds-chip\">concept</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 24px; border-radius: 9999px; background: oklch(.965 .008 150); color: oklch(.43 .024 155); padding: 2px 10px; font: 500 12px/1 Geist, system-ui, sans-serif; border: 1px solid transparent; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Research Library",
+    "overview": "A calm, precise, cultivated reading environment for the public wiki layer of an Obsidian vault. It prizes legibility, durable navigation, and quiet connection over decoration.",
+    "keyCharacteristics": ["Moss accent used sparingly", "Pure white page background", "Thin borders and tonal surfaces", "Long-form reading width", "Visible graceful failure states"],
+    "rules": [
+      { "name": "The Moss Rarity Rule", "body": "Library Moss is a navigational signal, not decoration.", "section": "colors" },
+      { "name": "The Reading Width Rule", "body": "Note prose stays around 65–75ch.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Cards are bordered surfaces at rest; no default shadow vocabulary.", "section": "elevation" }
+    ],
+    "dos": ["Do keep public pages focused on wiki content.", "Do use Library Moss for links, primary buttons, and small icons only.", "Do keep body text at strong contrast."],
+    "donts": ["Don't use loud gradients, decorative glassmorphism, cluttered blog templates, generic SaaS hero sections, graph-first knowledge-base gimmicks, or anything that makes private notes feel exposed.", "Don't publish or visually reference private vault areas.", "Don't use thick side-stripe borders, gradient text, repeated uppercase eyebrows, or hero metric blocks."]
+  }
+}
