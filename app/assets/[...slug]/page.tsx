@@ -4,6 +4,8 @@ import { File, FileAudio, FileText, FileVideo } from "lucide-react"
 
 import { archivePagesEnabled } from "@/lib/content"
 import { formatBytes, getVaultAssetBySlug, getVaultAssets, type VaultAsset } from "@/lib/assets"
+import { getLineage } from "@/lib/lineage"
+import { SourceLineage } from "@/components/source-lineage"
 
 export function generateStaticParams() {
   return getVaultAssets().map((asset) => ({ slug: asset.slug.replace(/^\/assets\//, "").split("/") }))
@@ -18,8 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function AssetDetailPage({ params }: { params: Promise<{ slug: string[] }> }) {
   if (!archivePagesEnabled()) notFound()
   const { slug } = await params
-  const asset = getVaultAssetBySlug(`/assets/${slug.join("/")}`)
+  const fullSlug = `/assets/${slug.join("/")}`
+  const asset = getVaultAssetBySlug(fullSlug)
   if (!asset) notFound()
+
+  const lineage = getLineage(fullSlug)
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-fluid-md sm:px-8 lg:px-12">
@@ -55,6 +60,8 @@ export default async function AssetDetailPage({ params }: { params: Promise<{ sl
           {process.env.NODE_ENV !== "production" ? <Meta label="Vault path" value={asset.path} /> : null}
         </dl>
       </section>
+
+      <SourceLineage lineage={lineage} />
     </main>
   )
 }
