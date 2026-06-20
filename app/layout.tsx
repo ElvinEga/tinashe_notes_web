@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google"
 
 import { EditorialMasthead } from "@/components/editorial-masthead"
+import { SiteFooter } from "@/components/site-footer"
+import { getSearchDocuments } from "@/lib/search"
 import "./globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
@@ -19,6 +21,8 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const searchDocs = getSearchDocuments()
+
   return (
     <html
       lang="en"
@@ -28,8 +32,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body className="min-h-full bg-page text-ink">
         <div className="relative flex min-h-screen flex-col">
-          <EditorialMasthead />
+          <EditorialMasthead searchDocuments={searchDocs} />
           <main className="flex-1">{children}</main>
+          <SiteFooter />
         </div>
       </body>
     </html>
