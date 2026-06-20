@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# bun
+bun.lockb
+.bun/
+
+# turbopack
+.turbo/
+
+# eslint cache
+.eslintcache
+
+# editor
+.vscode/
+.idea/
+*.swp
+*.swo
+!.env.local.example

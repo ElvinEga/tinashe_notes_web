@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tinashe Notes Web
 
-## Getting Started
+A static-first Next.js site that publishes the public `wiki/` layer of the `tinashe_notes` Obsidian vault as a polished knowledge base.
 
-First, run the development server:
+## Stack
+
+- Bun for package management and scripts
+- Next.js App Router with TypeScript
+- Tailwind CSS and shadcn/ui components
+- Markdown files as the content source
+- `gray-matter`, unified/remark/rehype, Shiki, and MiniSearch
+- No database, no authentication, no CMS, no AI/RAG in v1
+
+## Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
+```
+
+## Run locally
+
+```bash
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open the local URL printed by Next.js.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Point to the vault
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` from the example:
 
-## Learn More
+```bash
+cp .env.local.example .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+Set the vault path if needed:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+OBSIDIAN_VAULT_PATH=../tinashe_notes
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If the variable is missing, the app defaults to `../tinashe_notes`.
 
-## Deploy on Vercel
+## Publishing rules
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Published by default:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `wiki/concepts/`
+- `wiki/entities/`
+- `wiki/sources/`
+- `wiki/synthesis/`
+- `wiki/meta/` when present and useful
+
+Never published directly in v1:
+
+- `notes/`
+- `raw/`
+- `Clippings/`
+- `log.md`
+
+Any wiki markdown file with `publish: false` in frontmatter is excluded. Wiki files without a `publish` field are published by default.
+
+## Obsidian support
+
+The renderer supports normal Markdown plus common Obsidian syntax:
+
+- `[[Page]]`, `[[Page|Display]]`, and `[[Page#Heading]]` wikilinks
+- `![[image.png]]` image embeds from `raw/assets/`, copied into `public/obsidian-assets/` when found
+- `![[Some Note]]` note embeds rendered as preview links
+- Callouts such as `> [!info] Title`, `> [!warning]`, and `> [!quote]`
+
+Unresolved wikilinks and missing images render as visible placeholders instead of crashing the build.
+
+## Wikilink resolution
+
+The app builds a slug map from each published note's file name, frontmatter `title`, and frontmatter `aliases`. Resolved links point to the generated `/wiki/...` route. Broken links are styled as unresolved.
+
+## Search
+
+`/search` uses a client-side MiniSearch index generated from published note titles, descriptions, tags, aliases, and plain text note content. The global command search uses the same safe published-note index.
+
+## Backlinks
+
+Backlinks are built by parsing wikilinks across all published notes, resolving them through the slug map, and grouping inbound links per note. Note pages show a “Linked from” section when backlinks exist.
+
+## Add shadcn components
+
+```bash
+bunx shadcn@latest add component-name
+```
+
+This project uses the shadcn v4/base preset with Tailwind CSS v4.
+
+## Checks
+
+```bash
+bun lint
+bun build
+```
+
+Both should pass before shipping changes.
+
+## Known limitations
+
+- Only public wiki folders are supported in v1.
+- Note embeds link to notes instead of inlining full content.
+- Search is client-side and intended for moderate vault sizes.
+- Graph view and AI/RAG search are intentionally deferred.
