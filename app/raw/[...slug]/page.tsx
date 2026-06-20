@@ -4,6 +4,8 @@ import Link from "next/link"
 import { MarkdownRenderer } from "@/components/markdown-renderer"
 import { archivePagesEnabled, getRawSourceBySlug, getRawSources } from "@/lib/content"
 import { formatBytes } from "@/lib/assets"
+import { getLineage } from "@/lib/lineage"
+import { SourceLineage } from "@/components/source-lineage"
 
 export function generateStaticParams() {
   return getRawSources().map((item) => ({ slug: item.slug.replace(/^\/raw\//, "").split("/") }))
@@ -18,8 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function RawDetailPage({ params }: { params: Promise<{ slug: string[] }> }) {
   if (!archivePagesEnabled()) notFound()
   const { slug } = await params
-  const item = getRawSourceBySlug(`/raw/${slug.join("/")}`)
+  const fullSlug = `/raw/${slug.join("/")}`
+  const item = getRawSourceBySlug(fullSlug)
   if (!item) notFound()
+
+  const lineage = getLineage(fullSlug)
 
   const isMarkdown = ["md", "mdx"].includes(item.extension)
   const isText = Boolean(item.rawContent)
@@ -50,6 +55,8 @@ export default async function RawDetailPage({ params }: { params: Promise<{ slug
           <div className="border border-rule bg-card p-6 text-ink-quiet">Preview is not available for this file type.</div>
         )}
       </article>
+
+      <SourceLineage lineage={lineage} />
     </main>
   )
 }
