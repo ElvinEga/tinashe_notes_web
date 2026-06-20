@@ -128,15 +128,4 @@ export function getVaultAssetBySlug(slug: string): VaultAsset | undefined {
   const normalized = slug.startsWith("/") ? slug : `/${slug}`
   return getVaultAssets().find((asset) => asset.slug === normalized)
 }
-
-export function formatBytes(bytes?: number): string {
-  if (bytes === undefined) return "Unknown size"
-  const units = ["B", "KB", "MB", "GB"]
-  let value = bytes
-  let unit = 0
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024
-    unit += 1
-  }
-  return `${value >= 10 || unit === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[unit]}`
-}
+export { formatBytes } from "@/lib/utils"
