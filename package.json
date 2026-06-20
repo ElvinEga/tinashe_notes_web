@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "sync:assets": "bun scripts/sync-vault-assets.ts",
+    "build": "bun sync:assets && next build",
     "start": "next start",
     "lint": "eslint"
   },
